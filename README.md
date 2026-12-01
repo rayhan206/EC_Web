@@ -1,6 +1,6 @@
 # E-CELL IIIT Pune website
 
-The public club website for the Entrepreneurship and Incubation Cell at IIIT Pune. The tagline is **Inspire. Aspire. Be.** The home page also uses **THINK. BUILD. LEAD.**
+The public club website for the Entrepreneurship and Incubation Cell at IIIT Pune. The tagline is **Inspire. Aspire. Be.** The home page also uses **THINK. BUILD. LEAD.   needs to be chNGED TO ORIGINAL TAGLINE THINK.INSPIRE.PROSPER.SELL**
 
 ## Start the website on your laptop
 
