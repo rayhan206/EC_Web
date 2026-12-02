@@ -21,7 +21,7 @@ export function ProgramsSection(): React.JSX.Element {
         </div>
 
         <div className="mt-14 border-t border-white/25">
-          {programs.slice(0, 2).map((program) => (
+          {programs.map((program) => (
             <article className="program-row" key={program.number}>
               <div>
                 <h3 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">

@@ -3272,3 +3272,15 @@ textarea {
     }
   }
 }
+
+.section-eyebrow {
+  align-self: start;
+  padding-top: 0.4rem;
+}
+
+.home-hero,
+.page-hero {
+  background:
+    radial-gradient(circle at 78% 48%, rgb(232 121 46 / 9%), transparent 34%),
+    var(--background);
+}

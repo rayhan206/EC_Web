@@ -46,11 +46,13 @@ export function TeamDirectory(): React.JSX.Element {
         {!members && <p className={styles.pending}>Roster pending</p>}
         <ul className={styles.grid} aria-label={`Batch of ’${batch} placards`}>
           {members
-            ? members.map(([name, role]) => (
-                <li className={styles.card} key={name}>
+            ? members.map(([name, role], index) => (
+                <li className={styles.card} key={`${name}-${index}`}>
                   <span aria-hidden="true" className={styles.portrait}>
                     {name
                       .split(" ")
+                      .filter(Boolean)
+                      .slice(0, 2)
                       .map((word) => word.charAt(0))
                       .join("")}
                   </span>

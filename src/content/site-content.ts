@@ -6,6 +6,7 @@ export const navigationItems = [
   { label: "Speakers", href: "/speakers" },
   { label: "Gallery", href: "/gallery" },
   { label: "Team", href: "/team" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const values = ["Curiosity", "Collaboration", "Creativity"] as const;
@@ -18,7 +19,7 @@ export const programs = [
     summary:
       "Creating a visible route for students to surface innovative ideas and begin examining their potential.",
     detail:
-      "The cell was established to support a functional mechanism for discovering ideas at the institute level. Specific submission formats and review processes will be published only after they are formally approved.",
+      "From ideathons and hackathons to Startup Hunt pitches, E-CELL creates regular moments where students put an idea in front of peers and expert judges and see how it holds up.",
   },
   {
     number: "02",
@@ -27,7 +28,7 @@ export const programs = [
     summary:
       "Helping student teams understand the early validation, mentoring and institutional pathways available to them.",
     detail:
-      "This is a developing support area rather than a guaranteed incubation service. The public website will describe approved resources, eligibility and response expectations as they become operational.",
+      "We help early-stage student teams take their first steps: sharpening the idea, getting honest feedback and finding the mentoring and institutional routes available through IIIT Pune.",
   },
   {
     number: "03",
@@ -36,7 +37,7 @@ export const programs = [
     summary:
       "Sharing entrepreneurial journeys and connecting students with founders, innovators and startup communities.",
     detail:
-      "Flagship events, speaker sessions and networking opportunities form the public-facing part of this focus area, with confirmed details maintained in the Events archive.",
+      "E-Summit, Breaking Conventions talks and networking events like MAGNATE’26 and IGNITE put students in the same room as founders, industry leaders and teams from other colleges.",
   },
 ] as const;
 

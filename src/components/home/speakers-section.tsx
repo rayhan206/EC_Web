@@ -3,7 +3,49 @@ import Link from "next/link";
 
 import { notableSpeakers } from "@/content/site-content";
 
+import styles from "./speakers-section.module.css";
+
+const SLIDESHOW_MIN_SPEAKERS = 4;
+
+type Speaker = (typeof notableSpeakers)[number];
+
+function SpeakerCard({
+  hidden = false,
+  number,
+  speaker,
+}: {
+  hidden?: boolean;
+  number: number;
+  speaker: Speaker;
+}): React.JSX.Element {
+  return (
+    <article
+      aria-hidden={hidden ? "true" : undefined}
+      className="speaker-placeholder"
+    >
+      <div
+        className="speaker-portrait"
+        role="img"
+        aria-label={`${speaker.name}, portrait pending`}
+      >
+        <User aria-hidden="true" size={34} weight="light" />
+        <span>0{number}</span>
+      </div>
+      <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-white">
+        {speaker.name}
+      </h3>
+      <p className="mt-2 text-xs tracking-[0.12em] text-white/45 uppercase">
+        {speaker.role}
+      </p>
+    </article>
+  );
+}
+
 export function SpeakersSection(): React.JSX.Element {
+  const count = notableSpeakers.length;
+  const isSlideshow = count >= SLIDESHOW_MIN_SPEAKERS;
+  const isCompact = count <= 2;
+
   return (
     <section className="border-b border-white/15 py-24">
       <div className="site-shell flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -18,45 +60,63 @@ export function SpeakersSection(): React.JSX.Element {
         </Link>
       </div>
 
-      <div
-        className="speaker-rail-viewport mt-14"
-        aria-label="Past speaker placeholders"
-      >
-        <div className="speaker-rail">
-          {[
-            ...notableSpeakers,
-            ...notableSpeakers,
-            ...notableSpeakers,
-            ...notableSpeakers,
-          ].map((speaker, index) => {
-            const itemIndex = index % notableSpeakers.length;
-            return (
-              <article
-                aria-hidden={
-                  index >= notableSpeakers.length ? "true" : undefined
-                }
-                className="speaker-placeholder"
+      {isSlideshow ? (
+        <div
+          className="speaker-rail-viewport mt-14"
+          aria-label="Past speakers"
+        >
+          <div className="speaker-rail">
+            {[
+              ...notableSpeakers,
+              ...notableSpeakers,
+              ...notableSpeakers,
+              ...notableSpeakers,
+            ].map((speaker, index) => (
+              <SpeakerCard
+                hidden={index >= count}
                 key={`${speaker.name}-${index}`}
-              >
-                <div
-                  className="speaker-portrait"
-                  role="img"
-                  aria-label={`${speaker.name}, portrait pending`}
-                >
-                  <User aria-hidden="true" size={34} weight="light" />
-                  <span>0{itemIndex + 1}</span>
-                </div>
-                <h3 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-white">
-                  {speaker.name}
-                </h3>
-                <p className="mt-2 text-xs tracking-[0.12em] text-white/45 uppercase">
-                  {speaker.role}
-                </p>
-              </article>
-            );
-          })}
+                number={(index % count) + 1}
+                speaker={speaker}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="site-shell mt-14">
+          <div className={isCompact ? styles.withPanel : undefined}>
+            <div
+              aria-label="Past speakers"
+              className={isCompact ? styles.gridCompact : styles.grid}
+              role="list"
+              style={
+                isCompact
+                  ? ({ "--cols": count } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              {notableSpeakers.map((speaker, index) => (
+                <div key={speaker.name} role="listitem">
+                  <SpeakerCard number={index + 1} speaker={speaker} />
+                </div>
+              ))}
+            </div>
+
+            {isCompact ? (
+              <aside className={styles.panel}>
+                <p className="section-eyebrow">Breaking Conventions</p>
+                <h3 className={styles.panelTitle}>
+                  Lessons beyond the conventional path.
+                </h3>
+                <p className={styles.panelText}>
+                  Breaking Conventions brings industry leaders, entrepreneurs
+                  and startup founders to IIIT Pune for candid, insightful
+                  conversations.
+                </p>
+              </aside>
+            ) : null}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

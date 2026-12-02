@@ -1,0 +1,81 @@
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.gridCompact {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 20rem));
+}
+
+.grid :global(.speaker-portrait),
+.gridCompact :global(.speaker-portrait) {
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+}
+
+.withPanel {
+  display: grid;
+  gap: 3rem;
+}
+
+.panel {
+  max-width: 34rem;
+}
+
+.panelTitle {
+  margin-top: 1.5rem;
+  color: var(--text);
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.panelText {
+  margin-top: 1.5rem;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .gridCompact {
+    gap: 0.9rem;
+  }
+  .grid :global(h3),
+  .gridCompact :global(h3) {
+    margin-top: 0.9rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+  .grid :global(p),
+  .gridCompact :global(p) {
+    font-size: 0.62rem;
+    line-height: 1.5;
+  }
+  .withPanel {
+    gap: 2.25rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .gridCompact {
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 16rem));
+  }
+  .withPanel {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .panel {
+    padding-left: 3rem;
+    border-left: 1px solid var(--border);
+  }
+}

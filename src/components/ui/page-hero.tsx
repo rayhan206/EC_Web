@@ -11,7 +11,7 @@ export function PageHero({
 }: PageHeroProps): React.JSX.Element {
   return (
     <header className="page-hero border-b border-white/15">
-      <div className="site-shell grid min-h-[30rem] gap-12 py-16 lg:grid-cols-[0.32fr_1fr] lg:items-end lg:py-20">
+      <div className="site-shell grid min-h-[20rem] gap-8 py-12 lg:grid-cols-[0.32fr_1fr] lg:items-end lg:py-14">
         <div className="flex items-center gap-4 self-start lg:self-end lg:pb-3">
           <span className="text-sm font-semibold text-[var(--orange)]">
             {index}
@@ -22,7 +22,7 @@ export function PageHero({
           <h1 className="max-w-5xl text-[clamp(3.4rem,7vw,7.4rem)] leading-[0.92] font-semibold tracking-[-0.07em] text-white">
             {title}
           </h1>
-          <p className="mt-8 max-w-3xl text-base leading-8 text-[var(--text-soft)] sm:text-lg">
+          <p className="mt-6 max-w-3xl text-base leading-8 text-[var(--text-soft)] sm:text-lg">
             {description}
           </p>
         </div>

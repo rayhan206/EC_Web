@@ -46,7 +46,7 @@ export function GallerySection(): React.JSX.Element {
               className="object-cover object-center"
               fill
               sizes="(max-width: 1023px) 100vw, 24vw"
-              src="/assets/ecell-ignite-recognition.png"
+              src="/assets/ecell-ignite-recognition.jpg"
             />
             <figcaption>Recognition at IGNITE</figcaption>
           </figure>

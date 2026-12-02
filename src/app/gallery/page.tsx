@@ -43,7 +43,7 @@ export default function GalleryPage(): React.JSX.Element {
               className="object-cover object-center"
               fill
               sizes="(max-width: 1023px) 100vw, 32vw"
-              src="/assets/ecell-ignite-recognition.png"
+              src="/assets/ecell-ignite-recognition.jpg"
             />
             <figcaption>
               Recognition at IGNITE · Networking milestone

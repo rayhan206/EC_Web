@@ -13,6 +13,15 @@ const nispRoadmap = [
   "Creation of a Section-8 company at the Institute level",
 ] as const;
 
+const valueDescriptions: Record<string, string> = {
+  Curiosity:
+    "We ask why before we ask how. Questioning assumptions is where every good idea starts.",
+  Collaboration:
+    "Great ventures are built by teams. We bring developers, designers, marketers and mentors together.",
+  Creativity:
+    "We back unconventional thinking and give students room to experiment, fail early and try again.",
+};
+
 export default function AboutPage(): React.JSX.Element {
   return (
     <main id="main-content">
@@ -98,8 +107,8 @@ export default function AboutPage(): React.JSX.Element {
                   {value}
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--text-muted)]">
-                  A principle for how the cell learns, collaborates and builds
-                  meaningful entrepreneurial opportunities.
+                  {valueDescriptions[value] ??
+                    "A principle for how the cell learns, collaborates and builds meaningful entrepreneurial opportunities."}
                 </p>
               </article>
             ))}
